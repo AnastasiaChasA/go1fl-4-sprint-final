@@ -31,7 +31,7 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 		return 0, "", time.Duration(0), fmt.Errorf("incorrect steps %d", steps)
 	}
 	duration, err := time.ParseDuration(dataSplit[2])
-	if err != nil || duration <= time.Duration(0) {
+	if err != nil {
 		return 0, "", time.Duration(0), fmt.Errorf("incorrect duration %s", dataSplit[1])
 	}
 	if duration <= time.Duration(0) {
